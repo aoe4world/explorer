@@ -31,6 +31,7 @@ export type PatchSet = {
   civs: civAbbr[];
   diff: PatchLine[];
   note?: string;
+  editorNote?: string;
 };
 
 export type PatchLine = ["nerf" | "buff" | "fix" | "change", string, civAbbr[]?];

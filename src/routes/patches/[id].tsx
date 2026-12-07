@@ -376,6 +376,7 @@ const Section: Component<{ section: PatchSection; items: Map<string, UnifiedItem
             )}
             <DiffList diff={c.diff.sort(sortPatchDiff)} />
             <DevNote note={c.note} />
+            <EditorNote note={c.editorNote} />
           </div>
         )}
       </For>
@@ -383,12 +384,23 @@ const Section: Component<{ section: PatchSection; items: Map<string, UnifiedItem
   );
 };
 
-const DevNote: Component<{ note: string }> = (props) => {
+const DevNote: Component<{ note?: string }> = (props) => {
   return (
     <Show when={props.note}><div class="my-5 rounded-lg p-4 bg-gray-500">
         <h5 class="font-bold text-gray-300 uppercase text-sm mb-1">Developer note</h5>
         <p class="text-gray-100">"{props.note}"</p>
       </div></Show>
+  );
+};
+
+const EditorNote: Component<{ note?: string }> = (props) => {
+  return (
+    <Show when={props.note}>
+      <div class="my-5 rounded-lg p-4 bg-gray-600/80 border border-gray-400/30">
+        <h5 class="font-bold text-amber-300 uppercase text-sm mb-1">AoE4World editorial note</h5>
+        <p class="text-gray-100">{props.note}</p>
+      </div>
+    </Show>
   );
 };
 const DiffList: Component<{ diff: PatchLine[] }> = (props) => (

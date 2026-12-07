@@ -20,14 +20,14 @@ export const CivOverviewRoute = () => {
           <div class="flex flex-wrap items-center">
             <h1 class="text-3xl font-bold mr-6">AoE4 Explorer</h1>
             <A
-              href="/patches/patch-17-0-12182-rotn-dlc"
+              href="/patches/patch-17-1-12388-season-15"
               class="text-xs px-3 uppercase font-bold py-1 rounded-full text-gray-100 bg-black border border-gray-300"
               ref={el}
             >
-              <Icon icon={icons.Asterisk} class="mr-1" /> Update 17.0.12182
+              <Icon icon={icons.Asterisk} class="mr-1" /> Patch 17.1.12388
             </A>
             <Tooltip attachTo={el}>
-              <div class={tooltipCSSClass}>The Explorer includes all changes introduced with Update 17.0.12182</div>
+              <div class={tooltipCSSClass}>The Explorer includes all changes introduced with Patch 17.1.12388</div>
             </Tooltip>
           </div>
           <p class="text-2xl mt-2 text-gray-200">Discover all units, buildings and technologies in the game.</p>

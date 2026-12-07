@@ -1,6 +1,6 @@
-import { useParams } from "@solidjs/router";
+import { A, useParams } from "@solidjs/router";
 
-import { Component, createEffect, createMemo, createResource, createSignal, Show } from "solid-js";
+import { Component, createEffect, createMemo, createResource, createSignal, For, Show } from "solid-js";
 import { setActivePageForItem, tryRedirectToClosestMatch } from "../../App";
 import { CIVILIZATION_BY_SLUG, CivSlug, getCivConfig } from "../../config";
 import { currentLocale, ensureLocaleBundle, getItemDescription } from "../../global";
@@ -10,14 +10,18 @@ import { mainIntroductionCSSClass } from "../../styles";
 import { civConfig, ITEMS, UnifiedItem, Unit } from "../../types/data";
 
 import { Abilities } from "@components/Abilities";
+import { getItemHref } from "@components/Cards";
+import { ItemIcon } from "@components/ItemIcon";
+import { ItemName } from "@components/ItemName";
 import { ItemPage } from "@components/ItemPage";
 import { PatchHistory } from "@components/PatchHistory";
 import { RelatedContent } from "@components/RelatedContent";
 import { ReportButton } from "@components/ReportButton";
 import { ProductionCosts, StatBar, StatDps, StatLos, StatNumber } from "@components/Stats";
 import { Recruits } from "@components/Recruits";
-import { Icon } from "@components/Icon";
 import * as icons from "@components/icons";
+import { TechnologyCard } from "@components/TechnologyCard";
+import { Tooltip } from "@components/Tooltip";
 
 const SDK = import("@data/sdk");
 
@@ -35,12 +39,16 @@ export function UnitDetailRoute() {
       const rawItem = await sdk.units.get(id);
       if (!rawItem) return undefined;
       const c = civ?.abbr;
-      const abilities = await sdk.abilities.where({ civilization: c, affects: rawItem }).order("age");
+      const [abilities, research] = await Promise.all([
+        sdk.abilities.where({ civilization: c, affects: rawItem }).order("age"),
+        sdk.technologies.where({ producedAt: id, civilization: c }).order("age"),
+      ]);
 
       return {
         item: rawItem,
         variation: getMostAppropriateVariation<Unit>(rawItem, civ, age),
         abilities,
+        research,
       };
     }
   );
@@ -76,6 +84,29 @@ export function UnitDetailRoute() {
               <Abilities abilities={data.abilities} civ={civ()} item={data.item} />
 
               <ItemPage.ProducedAt item={data.item} civ={civ()} />
+
+              <Show when={data.research?.length}>
+                <h2 class="text-lg text-white font-bold mt-12 mb-3">Researches</h2>
+
+                <div class="grid grid-cols-2 sm:grid-cols-3 gap-y-2 flex-wrap mb-8">
+                  <For each={data.research}>
+                    {(tech) => {
+                      let el: HTMLAnchorElement | undefined; // eslint-disable-line no-unassigned-vars
+                      return (
+                        <A class="flex flex-row items-center mb-2 group " ref={el} href={getItemHref(tech, civ())}>
+                          <ItemIcon item={tech} link={true} size={10} class="mr-2" />
+                          <ItemName item={tech} class="text-xs text-ellipsis font-bold break-words w-full text-left opacity-80 group-hover:opacity-100 whitespace-pre-wrap" />
+                          <Tooltip attachTo={el}>
+                            <div class="max-w-md bg-gray-800 rounded-2xl border border-item-technology">
+                              <TechnologyCard item={tech} civ={civ()} venue={params.id} />
+                            </div>
+                          </Tooltip>
+                        </A>
+                      );
+                    }}
+                  </For>
+                </div>
+              </Show>
               {/* {item().name && <Fandom query={item().name} />} */}
               {!civ() && <ItemPage.CivPicker item={data.item} />}
 

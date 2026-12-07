@@ -56,7 +56,7 @@ const ProducedAt: Component<{ item: UnifiedItem; civ: CivConfig; title?: string 
       await ensureLocaleBundle(locale);
       const sdk = await SDK;
       const producedBy = [...new Set(item.variations.filter((v) => !civ || v.civs.includes(civ)).flatMap((v) => v.producedBy))];
-      const items = producedBy.map((b) => sdk.buildings.get(b));
+      const items = producedBy.map((b) => sdk.buildings.get(b) ?? sdk.units.get(b));
       if (items.length != producedBy.length) console.warn("Some buildings were not found", producedBy, items);
       return (civ ? items.filter((i) => !!i && i.civs.includes(civ)) : items).filter((i) => !!i).sort((a, b) => (b?.civs?.length ?? 0) - (a?.civs?.length ?? 0));
     }
@@ -68,7 +68,7 @@ const ProducedAt: Component<{ item: UnifiedItem; civ: CivConfig; title?: string 
       <div class="flex gap-10 flex-wrap mb-8">
         <For each={productionBuildings()}>
           {(building) => (
-            <A href={`${props.civ ? `/civs/${props.civ.slug}` : ""}/buildings/${building.id}`} class="flex flex-row items-center mb-2 group">
+            <A href={getItemHref(building, props.civ)} class="flex flex-row items-center mb-2 group">
               <ItemIcon item={building} link={true} size={10} class="mr-2" />
               <span class="text-xs text-ellipsis font-bold break-words w-full text-left opacity-80 group-hover:opacity-100">{getItemName(building)}</span>
             </A>

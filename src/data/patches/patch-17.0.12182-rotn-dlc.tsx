@@ -4,7 +4,7 @@ export const patch: PatchNotes = {
   id: "patch-17-0-12182-rotn-dlc",
   buildId: "17.0.12182",
   name: "Raiders of the North Update",
-  season: 13,
+  season: 14,
   type: "update",
   officialUrl: "https://www.ageofempires.com/news/age-of-empires-iv-update-17-0/",
   summary: `With Raiders of the North launching soon, the Vikings and Scots join the battlefield, bringing two distinct new civilizations and fresh ways to play Age of Empires IV. Alongside the brand new expansion, this update brings quality-of-life improvements, AI updates, hotkeys, map updates, and targeted balance changes across civilizations.`,
